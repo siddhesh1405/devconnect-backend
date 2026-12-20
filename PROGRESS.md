@@ -4,7 +4,7 @@ Last updated: 2026-12-20
 
 ## Current position
 
-- GitHub authentication restored and verified. User authorised a new public repository named devconnect-backend under siddhesh1405. Publishing the starter and learning records; task remains incomplete.
+- GitHub authentication restored. Public repository created and initial starter/learning records pushed successfully to main: https://github.com/siddhesh1405/devconnect-backend (initial commit 43f3236). Task remains incomplete; no DevConnect submission performed.
 
 - Minimal application created in short-link-service: pom.xml, Java entry point, application.properties, .gitignore and README. Spring Boot 4.2.0, Java 17, Maven; no task endpoints/database yet.
 - Verification: Maven package succeeded; packaged application started successfully on loopback port 18080 with Java 17, then stopped. Sandbox initially blocked dependency DNS and socket binding; approved verification runs succeeded. No automated functional tests added for this skeleton.
