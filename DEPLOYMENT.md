@@ -23,3 +23,7 @@ Use `short-link-service` as the Docker build context and its Dockerfile. Configu
 ## Verification status
 
 Local API integration suite has been run against real embedded PostgreSQL. A live API URL will only be added after a deployment is reachable and checked. No deployment account or paid resource is assumed.
+
+## Account verification
+
+Render may require payment/account verification even when both resources use the free plan. The initial plan returned `need_payment_info`; no resources were deployed. Complete the provider's account verification in its dashboard, then retry planning. Do not send card details through chat.
