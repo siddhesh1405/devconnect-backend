@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: siddhesh-short-links
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./short-link-service/Dockerfile
+    dockerContext: ./short-link-service
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: short-links-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: short-links-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: short-links-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: short-links-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: short-links-db
+          property: password
+
+databases:
+  - name: short-links-db
+    plan: free
+    region: frankfurt
+    databaseName: shortlinks
+    user: shortlinks
+    ipAllowList: []

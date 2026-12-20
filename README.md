@@ -1,9 +1,17 @@
 # Short Link Service
 
-A Java and Spring Boot HTTP service project.
+A Java 17 / Spring Boot 4.2 HTTP API backed by PostgreSQL. Create a short link, follow it, and inspect its visit count.
 
-Application source and run instructions: [short-link-service](short-link-service/README.md).
+- [Setup, API reference and design decisions](short-link-service/README.md)
+- [Deployment instructions](DEPLOYMENT.md)
 
-## Implementation status
+```text
+POST /api/v1/links              Create or reuse a short link
+GET  /r/{code}                  Count a visit and redirect
+GET  /api/v1/links/{code}/stats  Read visit statistics
+GET  /health                    Process health
+```
 
-The application starts an HTTP server. Link creation, redirects, visit statistics, validation and duplicate handling are not implemented yet.
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/siddhesh1405/devconnect-backend)
+
+The repository includes a free-plan Render web service and PostgreSQL blueprint. Review the provider's plan limits before deployment; free databases expire after 30 days. No live URL is claimed until deployment has been verified.
