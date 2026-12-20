@@ -1,6 +1,6 @@
 # Short-link service
 
-Learning checkpoint 1: minimal Spring Boot application. No short-link endpoints or database yet.
+Minimal Spring Boot application. No short-link endpoints or database yet.
 
 ## Prerequisites
 
@@ -32,4 +32,4 @@ The embedded web server normally listens on port 8080. With no controller yet, r
 
 ## Current limits
 
-This checkpoint does not implement any assignment functionality. No database or credentials are configured. Build/startup verification is tracked in the workspace progress notes.
+Link creation, redirects, visit statistics, validation and duplicate handling are not implemented yet. No database or credentials are configured.
