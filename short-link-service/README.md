@@ -2,6 +2,8 @@
 
 A Java 17, Spring Boot 4.2.0 and PostgreSQL API. No account is needed to create or follow a link.
 
+Live API: https://siddhesh-short-links-tfy7.onrender.com — use this host in the examples below for remote requests.
+
 ## Run locally
 
 Prerequisites: JDK 17, Maven 3.9 (verified with 3.9.16), PostgreSQL 17 or Docker Compose v2, and curl.
@@ -125,4 +127,4 @@ See [DEPLOYMENT.md](../DEPLOYMENT.md). The Docker image runs as a non-root user 
 
 No authentication, ownership, editing, expiration, deletion, rate limiting, malicious-destination screening or custom aliases are implemented. Anyone with a code can view its destination and stats; codes are not access credentials. This is a small public demo API, not a production URL-shortening platform. Do not put private/token-bearing URLs into a public demo.
 
-At ten times the traffic, measure database latency and pool saturation, add abuse controls, use versioned schema migrations and backup retention, and evaluate whether counter writes need batching. Keep deduplication and count updates database-enforced. Cache only where it does not compromise required counting behaviour. Known local functional test failures: none after verification; live deployment must be checked separately.
+At ten times the traffic, measure database latency and pool saturation, add abuse controls, use versioned schema migrations and backup retention, and evaluate whether counter writes need batching. Keep deduplication and count updates database-enforced. Cache only where it does not compromise required counting behaviour. Known local functional test failures: none after verification; public smoke checks also passed on 21 December 2026 (see deployment document).

@@ -20,10 +20,14 @@ Render free web services sleep after 15 minutes without traffic and can take aro
 
 Use `short-link-service` as the Docker build context and its Dockerfile. Configure the variables listed in the API README. Use a PostgreSQL service with persistent storage; do not store the database in an ephemeral Java container. Set DATABASE_URL as a JDBC URL if your provider gives only a postgres:// connection string, and supply username/password separately. Provider SSL settings may also be required.
 
-## Verification status
+## Verified live deployment
 
-Local API integration suite has been run against real embedded PostgreSQL. A live API URL will only be added after a deployment is reachable and checked. No deployment account or paid resource is assumed.
+Live API: https://siddhesh-short-links-tfy7.onrender.com
+
+Verified on 21 December 2026 against source commit `4dfa67b`: health 200; creation 201; repeated create returns the same body/code; initial count 0; redirect 302 with correct Location and no-store; count becomes 1; malformed JSON/missing/invalid/wrong-type URL returns field-specific 400; unknown follow/stats codes return 404. Local and GitHub integration tests also cover concurrent creates and counters.
+
+Render deployment: `dep-dckp8ld6e07s73d089og`, status live. Free PostgreSQL expires **20 January 2027 at 21:03 UTC**. The API may cold-start after inactivity. No account credentials are stored in this repository.
 
 ## Account verification
 
-Render may require payment/account verification even when both resources use the free plan. The initial plan returned `need_payment_info`; no resources were deployed. Complete the provider's account verification in its dashboard, then retry planning. Do not send card details through chat.
+If a future Render plan reports `need_payment_info`, inspect the provider account requirements. The current deployment succeeded in a different confirmed workspace using free resources.
